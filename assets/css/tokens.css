@@ -1,0 +1,215 @@
+/* ==========================================================================
+   TaskFlow design tokens  (Phase 2 / Stage 2)
+
+   The ONLY file that contains raw colour values. Everything else uses
+   var(--token). Rules:
+     - Colours are opaque hex so contrast can be verified automatically
+       (tests/js/contrast.test.js checks every text/surface pair below).
+     - Light is the default. Dark applies when
+         a) <html data-theme="dark"> (set by theme-init.js / the theme module), or
+         b) no data-theme is set (JavaScript off) and the OS prefers dark.
+       The two dark blocks MUST stay identical; a test enforces it.
+     - --color-border is decorative (cards, dividers; WCAG 1.4.11 exempt).
+       Interactive control outlines use --color-border-strong (>= 3:1).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Colour: surfaces & text ---------------------------------------- */
+  --color-bg: #fbfbfa;              /* page background */
+  --color-surface: #ffffff;         /* cards, sidebar, inputs */
+  --color-surface-sunken: #f4f4f2;  /* hover rows, wells, table stripes */
+  --color-surface-raised: #ffffff;  /* menus, dialogs, toasts */
+  --color-border: #e7e7e3;
+  --color-border-strong: #868b92;
+  --color-text: #1f2328;
+  --color-text-muted: #585e65;
+  --color-text-subtle: #676d74;
+
+  /* ---- Colour: accent -------------------------------------------------- */
+  --color-accent: #4f46e5;
+  --color-accent-hover: #4338ca;
+  --color-accent-soft: #eef0ff;
+  --color-accent-text: #4338ca;     /* accent used AS TEXT on surfaces */
+  --color-on-accent: #ffffff;       /* text/icons on a solid accent fill */
+  --color-focus-ring: #4f46e5;
+
+  /* ---- Colour: feedback ------------------------------------------------ */
+  --color-danger: #dc2626;
+  --color-danger-text: #b91c1c;
+  --color-danger-soft: #fee2e2;
+  --color-warning: #d97706;
+  --color-warning-text: #92400e;
+  --color-warning-soft: #fef3c7;
+  --color-success: #16a34a;
+  --color-success-text: #166534;
+  --color-success-soft: #dcfce7;
+
+  /* ---- Colour: task priority (always paired with an icon + label) ------ */
+  --color-priority-high: var(--color-danger-text);
+  --color-priority-high-soft: var(--color-danger-soft);
+  --color-priority-high-solid: var(--color-danger);
+  --color-priority-medium: var(--color-warning-text);
+  --color-priority-medium-soft: var(--color-warning-soft);
+  --color-priority-medium-solid: var(--color-warning);
+  --color-priority-low: var(--color-success-text);
+  --color-priority-low-soft: var(--color-success-soft);
+  --color-priority-low-solid: var(--color-success);
+
+  /* ---- Colour: overlays & charts --------------------------------------- */
+  --color-overlay: rgb(15 16 18 / 0.45);
+  --chart-grid: var(--color-border);
+
+  /* ---- Shadows (used sparingly: popovers and dialogs only) ------------- */
+  --shadow-sm: 0 1px 2px rgb(15 16 18 / 0.06);
+  --shadow-md: 0 4px 12px rgb(15 16 18 / 0.1);
+  --shadow-lg: 0 12px 32px rgb(15 16 18 / 0.16);
+
+  /* ---- Typography ------------------------------------------------------ */
+  /* System fonts only: zero requests, native look on Windows/macOS/Linux. */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --text-xs: 0.75rem;     /* 12px  captions, badges */
+  --text-sm: 0.8125rem;   /* 13px  meta, secondary */
+  --text-base: 0.875rem;  /* 14px  body */
+  --text-md: 1rem;        /* 16px  inputs on touch, emphasis */
+  --text-lg: 1.25rem;     /* 20px  section headings */
+  --text-xl: 1.5rem;      /* 24px  page titles */
+  --text-2xl: 1.875rem;   /* 30px  large numbers */
+
+  --leading-tight: 1.25;
+  --leading-snug: 1.4;
+  --leading-normal: 1.5;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --tracking-tight: -0.01em;
+
+  /* ---- Spacing: 4px grid ----------------------------------------------- */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4  */
+  --space-2: 0.5rem;    /* 8  */
+  --space-3: 0.75rem;   /* 12 */
+  --space-4: 1rem;      /* 16 */
+  --space-5: 1.25rem;   /* 20 */
+  --space-6: 1.5rem;    /* 24 */
+  --space-8: 2rem;      /* 32 */
+  --space-10: 2.5rem;   /* 40 */
+  --space-12: 3rem;     /* 48 */
+  --space-16: 4rem;     /* 64 */
+
+  /* ---- Shape ----------------------------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --duration-fast: 120ms;
+  --duration-base: 160ms;
+  --duration-slow: 240ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ---- Layering -------------------------------------------------------- */
+  --z-sticky: 10;
+  --z-sidebar: 20;
+  --z-overlay: 40;
+  --z-dialog: 50;
+  --z-toast: 60;
+
+  /* ---- Layout ---------------------------------------------------------- */
+  /* Breakpoints (media queries cannot use variables, so these are fixed
+     constants mirrored in assets/js/ui/breakpoints.js and checked by tests):
+       tablet  >= 720px      desktop >= 1100px                               */
+  --sidebar-width: 15.5rem;   /* 248px */
+  --sidebar-rail: 4rem;       /* 64px  */
+  --topbar-height: 3.5rem;    /* 56px  */
+  --bottom-nav-height: 3.5rem;
+  --content-max: 70rem;       /* 1120px */
+  --gutter: var(--space-4);
+  --control-height: 2.25rem;  /* 36px; becomes 44px on touch (see layout.css) */
+}
+
+/* ---- Dark theme --------------------------------------------------------- */
+/* (a) explicit choice or resolved by theme-init.js */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #0f1012;
+  --color-surface: #17181b;
+  --color-surface-sunken: #1e1f23;
+  --color-surface-raised: #1e1f23;
+  --color-border: #2a2c31;
+  --color-border-strong: #7a7f87;
+  --color-text: #ecedee;
+  --color-text-muted: #a1a5ab;
+  --color-text-subtle: #8e939a;
+
+  --color-accent: #818cf8;
+  --color-accent-hover: #a5b4fc;
+  --color-accent-soft: #25264a;
+  --color-accent-text: #a5b4fc;
+  --color-on-accent: #0f1012;
+  --color-focus-ring: #a5b4fc;
+
+  --color-danger: #f87171;
+  --color-danger-text: #fca5a5;
+  --color-danger-soft: #3b1518;
+  --color-warning: #fbbf24;
+  --color-warning-text: #fcd34d;
+  --color-warning-soft: #3a2a0b;
+  --color-success: #4ade80;
+  --color-success-text: #86efac;
+  --color-success-soft: #11301c;
+
+  --color-overlay: rgb(0 0 0 / 0.6);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.6);
+}
+
+/* (b) no-JavaScript fallback: follow the OS unless a theme was set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --color-bg: #0f1012;
+    --color-surface: #17181b;
+    --color-surface-sunken: #1e1f23;
+    --color-surface-raised: #1e1f23;
+    --color-border: #2a2c31;
+    --color-border-strong: #7a7f87;
+    --color-text: #ecedee;
+    --color-text-muted: #a1a5ab;
+    --color-text-subtle: #8e939a;
+
+    --color-accent: #818cf8;
+    --color-accent-hover: #a5b4fc;
+    --color-accent-soft: #25264a;
+    --color-accent-text: #a5b4fc;
+    --color-on-accent: #0f1012;
+    --color-focus-ring: #a5b4fc;
+
+    --color-danger: #f87171;
+    --color-danger-text: #fca5a5;
+    --color-danger-soft: #3b1518;
+    --color-warning: #fbbf24;
+    --color-warning-text: #fcd34d;
+    --color-warning-soft: #3a2a0b;
+    --color-success: #4ade80;
+    --color-success-text: #86efac;
+    --color-success-soft: #11301c;
+
+    --color-overlay: rgb(0 0 0 / 0.6);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+    --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.6);
+  }
+}

@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Responsive layout foundations (mobile first).
+   Breakpoints:  tablet >= 720px   desktop >= 1100px
+   (mirrored in assets/js/ui/breakpoints.js; a test keeps them in sync.)
+
+   Primitives are intentionally generic; the real shell is built from them in
+   Stage 3. Nothing here styles a specific TaskFlow component.
+   ========================================================================== */
+
+/* Fluid gutters */
+:root { --gutter: var(--space-4); }
+@media (min-width: 720px)  { :root { --gutter: var(--space-6); } }
+@media (min-width: 1100px) { :root { --gutter: var(--space-8); } }
+
+/* Touch devices get 44px controls (WCAG 2.5.8 target size, comfortable taps) */
+@media (pointer: coarse) {
+  :root { --control-height: 2.75rem; }
+}
+
+/* ---- Containers --------------------------------------------------------- */
+.l-container {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---- Flow helpers ------------------------------------------------------- */
+.l-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--space-4));
+}
+.l-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, var(--space-2));
+}
+.l-cluster--between { justify-content: space-between; }
+.l-cluster--end { justify-content: flex-end; }
+
+/* ---- Grid --------------------------------------------------------------- */
+.l-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+  gap: var(--grid-gap, var(--space-4));
+}
+/* Dashboard stat cards: 2 columns on phones, 3 on tablets, 6 on desktop */
+.l-grid--stats { --cols: 2; }
+@media (min-width: 720px)  { .l-grid--stats { --cols: 3; } }
+@media (min-width: 1100px) { .l-grid--stats { --cols: 6; } }
+/* Two-up panels: single column until desktop */
+.l-grid--panels { --cols: 1; }
+@media (min-width: 1100px) { .l-grid--panels { --cols: 2; } }
+
+/* ---- App shell skeleton ------------------------------------------------- */
+/* < 720px   no sidebar column (a bottom nav is used)
+   720-1099  64px icon rail
+   >= 1100   full sidebar; [data-sidebar="collapsed"] drops it to the rail   */
+.l-app {
+  --sidebar-current: 0px;
+  display: grid;
+  grid-template-columns: var(--sidebar-current) minmax(0, 1fr);
+  grid-template-areas: "sidebar main";
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+@media (min-width: 720px)  { .l-app { --sidebar-current: var(--sidebar-rail); } }
+@media (min-width: 1100px) {
+  .l-app { --sidebar-current: var(--sidebar-width); }
+  .l-app[data-sidebar="collapsed"] { --sidebar-current: var(--sidebar-rail); }
+}
+
+.l-app__sidebar {
+  grid-area: sidebar;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden auto;
+  z-index: var(--z-sidebar);
+}
+@media (max-width: 719.98px) { .l-app__sidebar { display: none; } }
+
+.l-app__main { grid-area: main; min-width: 0; }
+
+/* Bottom tab bar: phones only, respects the notch / home indicator */
+.l-app__bottom-nav {
+  display: none;
+}
+@media (max-width: 719.98px) {
+  .l-app__bottom-nav {
+    display: flex;
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: var(--z-sticky);
+    min-height: var(--bottom-nav-height);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  /* keep content clear of the fixed bar */
+  .l-app__main { padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Demo variant: a contained wireframe (used by the dev style guide only) */
+.l-app--demo { min-height: 15rem; }
+.l-app--demo .l-app__sidebar { height: auto; position: static; min-height: 15rem; }
+.l-app--demo .l-app__bottom-nav { position: static; }

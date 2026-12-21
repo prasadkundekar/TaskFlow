@@ -1,0 +1,79 @@
+/* Dashboard (Stage 6). Tokens only: colours, spacing and type all come from tokens.css. */
+
+/* ---- welcome ------------------------------------------------------------ */
+.dash-welcome { display: grid; gap: var(--space-1); }
+.dash-welcome__title { font-size: var(--text-xl); }
+.dash-welcome__date { margin: 0; color: var(--color-text-muted); }
+.dash-welcome__line { margin: 0; font-weight: var(--weight-medium); }
+
+/* ---- summary cards ------------------------------------------------------ */
+.dash-stats { display: grid; gap: var(--space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 720px) { .dash-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); } }
+.stat { display: grid; gap: var(--space-1); align-content: start; min-width: 0; }
+.stat__label { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); font-size: var(--text-sm); }
+.stat__value { font-size: var(--text-2xl); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
+.stat__note { color: var(--color-text-muted); font-size: var(--text-sm); }
+.stat--success .stat__value { color: var(--color-success-text); }
+.stat--danger { border-color: var(--color-danger); }
+.stat--danger .stat__value { color: var(--color-danger-text); }
+
+/* ---- panels ------------------------------------------------------------- */
+.dash-panel { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+.dash-panel__title { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-md); }
+.dash-sub { font-size: var(--text-sm); color: var(--color-text-muted); font-weight: var(--weight-semibold); margin-top: var(--space-2); }
+.dash-note { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.dash-trend { margin: 0; }
+.dash-grid { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1100px) { .dash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---- quick actions ------------------------------------------------------ */
+.dash-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* ---- weekly chart (SVG) ------------------------------------------------- */
+.chart { display: block; width: 100%; max-width: 32rem; height: auto; margin-inline: auto; overflow: visible; }
+.chart text { font-family: var(--font-sans); }
+.chart__grid { stroke: var(--chart-grid); stroke-width: 1; }
+.chart__axis { stroke: var(--color-border-strong); stroke-width: 1; }
+.chart__bar { fill: var(--color-accent); }
+.chart__col--today .chart__bar { fill: var(--color-accent-hover); }
+.chart__zero { stroke: var(--color-border-strong); stroke-width: 2; stroke-linecap: round; }
+.chart__value { fill: var(--color-text); font-size: 12px; font-weight: var(--weight-semibold); }
+.chart__tick, .chart__sub { fill: var(--color-text-muted); font-size: 11px; }
+.chart__label { fill: var(--color-text); font-size: 12px; }
+.chart__col--today .chart__label { font-weight: var(--weight-semibold); }
+
+/* ---- horizontal bars (priority, status) --------------------------------- */
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.bars__row { display: grid; gap: var(--space-1) var(--space-3); grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; }
+.bars__label { font-size: var(--text-sm); font-weight: var(--weight-medium); }
+.bars__track { display: flex; height: 0.75rem; border-radius: var(--radius-full); background: var(--color-surface-sunken); overflow: hidden; }
+.bars__seg { display: block; height: 100%; }
+.bars__count { grid-column: 2; color: var(--color-text-muted); font-size: var(--text-sm); }
+.bars__seg--high { background: var(--color-priority-high-solid); }
+.bars__seg--medium { background: var(--color-priority-medium-solid); }
+.bars__seg--low { background: var(--color-priority-low-solid); }
+.bars__seg--other { background: var(--color-text-subtle); }
+.bars__seg--done { background: var(--color-border-strong); }
+.bars__seg--s-todo { background: var(--color-accent); }
+.bars__seg--s-in-progress { background: var(--color-warning); }
+.bars__seg--s-on-hold { background: var(--color-text-subtle); }
+.bars__seg--s-completed { background: var(--color-success); }
+.bars__seg--s-other { background: var(--color-border-strong); }
+@media (max-width: 719.98px) { .bars__row { grid-template-columns: 5.5rem minmax(0, 1fr); } }
+/* Wide enough: the count sits on the same line as its bar. */
+@media (min-width: 720px) {
+  .bars__row { grid-template-columns: 6.5rem minmax(0, 1fr) 11rem; }
+  .bars__count { grid-column: auto; text-align: right; font-variant-numeric: tabular-nums; }
+}
+
+/* ---- recent activity ---------------------------------------------------- */
+.activity { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.activity__item { display: grid; gap: var(--space-1); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-surface-sunken); min-width: 0; }
+.activity__title { font-weight: var(--weight-medium); overflow-wrap: anywhere; }
+.activity__meta { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+.chart--empty { max-width: 22rem; }
+.dash-split { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); align-content: start; }
+.dash-col { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+@media (min-width: 1100px) { .dash-split { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dash-actions-bar { display: grid; gap: var(--space-2); }

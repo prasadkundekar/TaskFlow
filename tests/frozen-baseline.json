@@ -1,0 +1,17 @@
+{
+  "note": "SHA-256 of Phase 1 core modules and unit tests, captured before Phase 2 began.",
+  "files": {
+    "assets/js/core/dates.js": "ee24935a123938abd398109b1e749e6b25e309cd39a4e610e448787143f10a1a",
+    "assets/js/core/exchange.js": "450e44fb96ebb9193d8d1479e533c577cc8fedadcc536b6fd08676cd7c0cd526",
+    "assets/js/core/legacy.js": "892c3da9c4b3be8c0534b50f2bef3595c4cee9d1771435431ee6f237925833f4",
+    "assets/js/core/schema.js": "4b6e888fe2b2c8e9826c7ef114c93c1fa5a67193a7f057c87c0de5f0cd00a90e",
+    "assets/js/core/storage.js": "79e63fd15b2002143c91fa8e070d0026a53ba515a858a1818314f2b8823d8280",
+    "assets/js/core/tasks.js": "a2b9835bfb684e2fa669099ccc149c14fc48da6bf9ab2dc4a2f5b01a7da2079f",
+    "tests/js/dates.test.js": "b1f1845e898ccd2a9802c2ed53e75ac7a26c3ec7d0b0c425c16bd35f7b61f71a",
+    "tests/js/exchange.test.js": "ae3469a047fa502aca08260642802db3c9cd75f5fb3a42deed56a9ca0377afc9",
+    "tests/js/helpers.js": "40a5e25e2267e2883636dd69c7ec18846a3fdc474d387f612a865e08fa799592",
+    "tests/js/legacy.test.js": "3b44501dbaefa9e8ecf8aed785fe376f752a0c0f4c0678163f444844efcdb541",
+    "tests/js/storage.test.js": "c7c99cece29da45d6fbbb0afd97d7740ff10b8b081a6a7f19300f39c07bf113b",
+    "tests/js/tasks.test.js": "78ad37df80444cf9e9e1df3f4a5d8a89fa3bffecb71aa341cf4f0173a5fc3b4e"
+  }
+}

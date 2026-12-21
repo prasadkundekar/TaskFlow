@@ -1,0 +1,17 @@
+{
+  "name": "taskflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TaskFlow - a browser-based task manager (PHP shell, vanilla JavaScript, data kept in LocalStorage)",
+  "scripts": {
+    "test": "node --test tests/js/*.test.js",
+    "test:e2e": "node --test --test-concurrency=2 tests/e2e/*.e2e.js",
+    "test:all": "npm test && npm run test:e2e",
+    "verify:frozen": "node tests/verify-frozen.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0"
+  }
+}

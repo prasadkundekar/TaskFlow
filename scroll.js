@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", function() {
     let mybutton = document.getElementById("myBtn");
+    if (!mybutton) return; // button is not on the page (removed in the .php rename)
   
     window.addEventListener("scroll", scrollFunction);
   
